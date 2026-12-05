@@ -1,6 +1,6 @@
 {
   "name": "pi-pet-emote",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Mafe the dog and Leo the cat: reactive pixel-art pets for Pi, driven by local session events with no model calls.",
   "license": "MIT",
   "repository": {

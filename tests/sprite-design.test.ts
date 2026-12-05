@@ -80,3 +80,22 @@ test("greeting bounces into place then waves with the approved accessories", () 
   assert.ok(pawPixels > 5, "raised cream paw");
   assert.notDeepEqual(wave.data, image("hi", "landed_2").data);
 });
+
+// Observe the frames in playback order: a held drawing must hold the prop too.
+test("quiet work cycles hold the opening pose before the next gesture", () => {
+  for (const state of ["build", "write", "jobs", "jira", "tool", "delegate", "review"]) {
+    const first = image(state, `${state}_1`).data;
+    assert.ok(Buffer.from(first).equals(image(state, `${state}_1a`).data), state);
+    assert.ok(!Buffer.from(first).equals(image(state, `${state}_2`).data), state);
+  }
+});
+
+test("compact folds the illustrated stack inward instead of rereading it", () => {
+  const span = (frame: string) => {
+    const { data } = image("compact", frame);
+    const columns = Array.from({ length: 48 }, (_, x) => x).filter(x =>
+      [36, 37, 38, 39].some(y => data[(y * 48 + x) * 4 + 3] !== 0));
+    return Math.max(...columns) - Math.min(...columns) + 1;
+  };
+  assert.ok(span("compact_2") <= span("compact_1") * 0.7);
+});
